@@ -15,17 +15,21 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from rest_framework import routers
 from myapp.views import WargaViewSet, PengaduanViewSet, PermohonanIzinViewSet, LaporanKegiatanViewSet
+
+router = routers.DefaultRouter()
+router.register(r'warga', WargaViewSet)
+router.register(r'pengaduan', PengaduanViewSet)
+router.register(r'permohonan_izin', PermohonanIzinViewSet)
+router.register(r'laporan_kegiatan', LaporanKegiatanViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/warga/', WargaViewSet.as_view({'get': 'list', 'post': 'create'}), name='warga-list'),
-    path('api/pengaduan/', PengaduanViewSet.as_view({'get': 'list', 'post': 'create'}), name='pengaduan-list'),
-    path('api/permohonan_izin/', PermohonanIzinViewSet.as_view({'get': 'list', 'post': 'create'}), name='permohonan_izin-list'),
-    path('api/laporan_kegiatan/', LaporanKegiatanViewSet.as_view({'get': 'list', 'post': 'create'}), name='laporan_kegiatan-list'),
+    path('api/', include(router.urls)),
 ]
 
 if settings.DEBUG:
